@@ -335,8 +335,8 @@ function DinoInteractiveScene() {
 
 function CarsHeartbeatPulses({ dbLevel }: { dbLevel: number }) {
   const [pulses, setPulses] = useState<{ id: number; x: number; y: number }[]>([]);
-  const isExtremeAlert = dbLevel >= 95;
-  const isAlert = dbLevel >= 40 && dbLevel < 95;
+  const isExtremeAlert = dbLevel >= 75;
+  const isAlert = dbLevel >= 40 && dbLevel < 75;
 
   useEffect(() => {
     // Pulse rate based on alert
@@ -391,8 +391,8 @@ function CarsHeartbeatPulses({ dbLevel }: { dbLevel: number }) {
 
 
 function CarsTrafficLightBackground({ dbLevel }: { dbLevel: number }) {
-  const isExtremeAlert = dbLevel >= 95;
-  const isAlert = dbLevel >= 40 && dbLevel < 95;
+  const isExtremeAlert = dbLevel >= 75;
+  const isAlert = dbLevel >= 40 && dbLevel < 75;
   const isSafe = dbLevel < 40;
   
   return (
@@ -473,10 +473,10 @@ export function GuardianView({
   const isCarsTheme = themeMode === 'child' && kidsTheme === 'cars';
   const isChildTheme = isSpaceTheme || isDinoTheme || isCarsTheme;
   useEffect(() => {
-    if (isCarsTheme && dbLevel >= 75 && onPanic) {
+    if (dbLevel >= 75 && onPanic) {
       onPanic();
     }
-  }, [dbLevel, isCarsTheme, onPanic]);
+  }, [dbLevel, onPanic]);
 
   const isAlert = isChildTheme ? dbLevel > 40 : dbLevel >= 75;
   
