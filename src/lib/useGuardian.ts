@@ -103,8 +103,8 @@ export function useGuardian(active: boolean, onSustainedPeak: () => void, sensit
             lastStateUpdate.current = Date.now();
           }
 
-          // Detect sustained peak (e.g., >= 125 estimated dB)
-          if (mappedUserDb >= 125) {
+          // Detect sustained peak (e.g., >= 75 estimated dB)
+          if (mappedUserDb >= 75) {
              peakFrames.current++;
              if (peakFrames.current > 60 * 3) { // 3 seconds sustained (approx)
                 callbackRef.current();
